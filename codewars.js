@@ -1,17 +1,25 @@
-function isRubyComing(list) {
-  for (developer of list){
-    if (developer.language === 'Ruby'){
-      return true
+function pigLatin(string) {
+  if (/[^a-z]/i.test(string)) {
+    return null;
+  }
+  let result = "";
+  result = string.toLowerCase();
+
+  if ("aeiou".includes(result[0])) {
+    return result + "way";
+  } else {
+    while (!"aeiou".includes(result[0])) {
+      let firstLetter = result[0];
+      let restOfWord = result.slice(1);
+      result = restOfWord + firstLetter;
+      if (result === string.toLowerCase()) {
+        break;
+      }
     }
-  }return false
+    return result + "ay";
+  }
 }
 
-const list1 = [
-  {user: 'brad', language:'Ruby'},
-  {user: 'bradley', language:'none'},
-  {user: 'brent', language:'Ruby'},
-  {user: 'badtyan', language:'Ruby'},
-]
-
-console.log(isRubyComing(list1))
-// 304138a (Coding Meetup #3 - Higher-Order Functions Series - Is Ruby coming?)
+console.log(pigLatin("map")); // "apmay"
+console.log(pigLatin("egg")); // "eggway"
+console.log(pigLatin("tes3t5")); // null
