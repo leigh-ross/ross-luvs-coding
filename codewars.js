@@ -1,19 +1,35 @@
-function to24hourtime(hour, minute, period) {
-  if (period === "pm") {
-    if (hour < 12) {
-      hour += 12;
-    }
-  } else {
-    if (hour === 12) {
-      hour = 0;
-    }
+function buildFun(n) {
+  let res = [];
+
+  for (let i = 0; i < n; i++) {
+    res.push(function () {
+      return i;
+    });
   }
-  return `${String(hour).padStart(2, "0")}${String(minute).padStart(2, "0")}`;
+  return res;
 }
 
-console.log(to24hourtime(1, 0, "am"), "Expected: 0100"); // Input =  1:00 am
-console.log(to24hourtime(1, 0, "pm"), "Expected: 1300"); // Input =  1:00 pm
-console.log(to24hourtime(12, 0, "am"), "Expected: 0000"); // Input = 12:00 am
-console.log(to24hourtime(12, 0, "pm"), "Expected: 1200"); // Input = 12:00 pm
-console.log(to24hourtime(6, 30, "am"), "Expected: 0630"); // Input =  6:30 am
-console.log(to24hourtime(9, 45, "pm"), "Expected: 2145"); // Input =  9:45 pm
+console.log(buildFun(10)[0](), "Expected:", 0);
+console.log(buildFun(10)[1](), "Expected:", 1);
+console.log(buildFun(10)[2](), "Expected:", 2);
+console.log(buildFun(10)[3](), "Expected:", 3);
+console.log(buildFun(10)[4](), "Expected:", 4);
+console.log(buildFun(10)[5](), "Expected:", 5);
+console.log(buildFun(10)[6](), "Expected:", 6);
+console.log(buildFun(10)[7](), "Expected:", 7);
+console.log(buildFun(10)[8](), "Expected:", 8);
+console.log(buildFun(10)[9](), "Expected:", 9);
+
+/*
+
+The Array contains Functions: buildFun(10) doesn't return [0, 1, 2...]. It returns an array of 10 functions.
+
+The Test Executes Them: The test buildFun(10)[i]() grabs a function from the array and runs it using the ().
+
+The Bug: The given code uses console.log(i). Printing to the console returns undefined, which fails the test.
+
+The Fix: Change console.log(i) to return i.
+
+The Closure: Because the loop uses let i instead of var i, each function "remembers" its specific iteration number (0, 1, 2, etc.) instead of all sharing the final number.
+
+*/
