@@ -1,14 +1,10 @@
-function twoSum(numbers, target) {
-  for (let i=0; i<numbers.length; i++){
-    for (let j=i+1; j<numbers.length ; j++){
-      if (target === numbers[i] + numbers[j]){
-        return [i, j]
-      }
-    } 
+function multiTable(number) {
+  let table = "";
+  for (let i = 1; i <= 10; i++) {
+    let result = i * number;
+    table += `${i} * ${number} = ${result}\n`;
   }
-    return [];
+  return table.trimEnd();
 }
 
-
-const list = [1,2,3,4]
-console.log(twoSum(list, 3))
+console.log(multiTable(3));
