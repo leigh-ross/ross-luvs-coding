@@ -1,25 +1,39 @@
-function pigLatin(string) {
-  if (/[^a-z]/i.test(string)) {
-    return null;
-  }
-  let result = "";
-  result = string.toLowerCase();
-
-  if ("aeiou".includes(result[0])) {
-    return result + "way";
-  } else {
-    while (!"aeiou".includes(result[0])) {
-      let firstLetter = result[0];
-      let restOfWord = result.slice(1);
-      result = restOfWord + firstLetter;
-      if (result === string.toLowerCase()) {
-        break;
-      }
-    }
-    return result + "ay";
-  }
+function zero() {
+  return 0;
+}
+function one() {
+  return 1;
+}
+function two() {
+  return 2;
+}
+function three() {
+  return 3;
+}
+function four() {
+  return 4;
+}
+function five() {
+  return 5;
+}
+function six() {
+  return 6;
+}
+function seven() {
+  return 7;
+}
+function eight() {
+  return 8;
+}
+function nine() {
+  return 9;
 }
 
-console.log(pigLatin("map")); // "apmay"
-console.log(pigLatin("egg")); // "eggway"
-console.log(pigLatin("tes3t5")); // null
+function plus() {return + ()}
+function minus() {}
+function times() {}
+function dividedBy() {}
+
+console.log(two(plus(two))) // 4
+
+// still to complete
