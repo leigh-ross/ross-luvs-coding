@@ -1,10 +1,17 @@
-function multiTable(number) {
-  let table = "";
-  for (let i = 1; i <= 10; i++) {
-    let result = i * number;
-    table += `${i} * ${number} = ${result}\n`;
-  }
-  return table.trimEnd();
+function isRubyComing(list) {
+  for (developer of list){
+    if (developer.language === 'Ruby'){
+      return true
+    }
+  }return false
 }
 
-console.log(multiTable(2));
+const list1 = [
+  {user: 'brad', language:'Ruby'},
+  {user: 'bradley', language:'none'},
+  {user: 'brent', language:'Ruby'},
+  {user: 'badtyan', language:'Ruby'},
+]
+
+console.log(isRubyComing(list1))
+// 304138a (Coding Meetup #3 - Higher-Order Functions Series - Is Ruby coming?)
